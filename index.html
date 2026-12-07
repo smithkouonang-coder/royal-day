@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Day – Billetterie</title>
+<meta name="description" content="ROYAL DAY – Édition 2 · Samedi 30 janvier 2027, 13h, Le Rocher, Bonabéri – Douala. Réservez votre billet Royal Juice.">
+<meta property="og:title" content="ROYAL DAY – Édition 2 · Royal Juice">
+<meta property="og:description" content="Chasse au trésor, jeux, musique, buffet. 30 janvier 2027 au Rocher, Bonabéri. Billets dès 5 000 FCFA.">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive, frais, jeune — une fête de jus au bord de l'eau à Bonabéri
+   IDEA: l'étal du vendeur de jus : bouteilles qui brillent, ticket qu'on tend à l'entrée
+   PICTURE: trois bouteilles Royal Juice en 3D sur un champ vert feuille, gouttes qui flottent
+   COLOUR and TYPE: vert feuille dominant, orange logo en soutien, or couronne en accent ; Fredoka + Nunito
+   LAYOUT: héros vert pleine largeur, bandes blanches/orange, billets en 3 cartes, app admin sobre */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100c);--ink:light-dark(#1d1a16,#fbf3ea);--mute:light-dark(#6b625a,#bcae9f);--line:light-dark(#ece4da,#3a2f25);--card:light-dark(#fff,#1f1812);--soft:light-dark(#fff6ec,#241a12);--or:#f2610f;--or2:#ff8a1f;--leaf:#2f8a1d;--deep:#0f3d14;--gold:#f4b21a;--red:#d7263d;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{font:800 16px/1 Nunito,sans-serif;border:0;border-radius:999px;padding:15px 24px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--or);color:#fff;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #f2610f44}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gh{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.gr{background:var(--leaf)}.btn.rd{background:var(--red)}.btn.sm{padding:10px 16px;min-height:44px;font-size:15px}.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+input,select,textarea{font:16px Nunito,sans-serif;width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+label{font-weight:700;font-size:15px;display:block;margin:0 0 6px}.f{margin-bottom:14px}.err{color:var(--red);font-size:14px;font-weight:700;min-height:0;margin-top:4px}.inv{border-color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.s-wait{background:#fff1c9;color:#7a5200}.s-pend{background:#ffe2cc;color:#8a3500}.s-ok{background:#d6f5e1;color:#0d6b34}.s-ko{background:#fde0e3;color:#9b1325}.s-used{background:#e6e1f7;color:#3d2c86}
+.hide{display:none!important}.mut{color:var(--mute)}.nb{white-space:nowrap}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
+.top img{height:46px;width:auto;display:block}.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.top nav button{background:none;border:0;color:#fff;font:700 15px Nunito;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}.top nav button:hover{background:#ffffff1a}
+@media(max-width:760px){.top nav .lk{display:none}}
+</style>
+<div id="cfgwarn" class="hide" style="background:#d7263d;color:#fff;padding:12px 16px;font-weight:800;text-align:center">Configuration manquante : renseignez l'adresse et la clé Supabase dans le fichier config.js.</div>
+<header class="top"><div class="wrap">
+  <img src="logo.webp" alt="Royal Juice – Fresh & Nature">
+  <nav>
+    <button class="lk" data-go="programme">Programme</button>
+    <button class="lk" data-go="jus">Nos jus</button>
+    <button class="lk" data-go="billets">Billets</button>
+    <button class="lk" data-go="suivi">Mon billet</button>
+    <button class="lk" data-go="faq">FAQ</button>
+    <button class="btn sm" data-go="billets" style="background:var(--or)">Réserver</button>
+  </nav>
+</div></header>
+
+<!-- ============ PUBLIC ============ -->
+<main id="v-public">
+<style>
+.hero{background:radial-gradient(90% 80% at 75% 45%,#2f8a1d 0%,#165a18 45%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;min-height:min(86vh,720px)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:700}.hero h1 small{display:block;font-size:.42em;color:var(--gold);font-weight:600;margin-top:10px}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.92;margin:18px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.facts span{background:#ffffff17;border:1px solid #ffffff2e;padding:9px 14px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.facts svg{width:18px;height:18px;flex:none}
+.cd{display:flex;gap:10px;margin:0 0 22px}.cd div{background:#0000002b;border-radius:14px;padding:10px 12px;min-width:68px;text-align:center}.cd b{font:700 30px Fredoka;display:block;line-height:1}.cd small{font-size:13px;opacity:.85}
+.jauge{max-width:420px;margin-top:20px}.jauge .bar{height:10px;background:#ffffff25;border-radius:9px;overflow:hidden}.jauge .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or2));border-radius:9px}
+.jauge p{margin:8px 0 0;font-size:15px;font-weight:700}
+.stage{position:relative;height:clamp(360px,52vw,620px)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage .fb{position:absolute;inset:0;display:none;place-items:center}.stage .fb img{max-width:70%}
+.hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;opacity:.75}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.stage{height:min(92vw,440px);order:-1}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>ROYAL DAY<small>Édition 2 · Fresh &amp; Nature</small></h1>
+    <p class="lead">Un après-midi de jeux, de musique et de partage, avec du jus naturel en vedette et un buffet pour tout le monde. Venez entre amis et repartez avec des souvenirs plein les photos.</p>
+    <div class="facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Samedi 30 janvier 2027</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>13h00</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Le Rocher, Bonabéri – Douala</span>
+    </div>
+    <div class="cd" id="cd" aria-label="Compte à rebours"></div>
+    <button class="btn" data-go="billets" style="font-size:18px;padding:18px 30px">RÉSERVER MON BILLET</button>
+    <div class="jauge"><div class="bar"><i id="jbar" style="width:0"></i></div><p id="jtxt"></p></div>
+  </div>
+  <div class="stage" id="stage"><canvas id="c3d" aria-label="Trois bouteilles Royal Juice en 3D"></canvas><div class="fb" id="fb"><img src="logo.webp" alt=""></div><div class="hint">Glissez pour faire tourner les bouteilles</div></div>
+</div></section>
+
+<style>
+.concept .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.concept p{font-size:17px;max-width:62ch}
+.menu{background:var(--deep);color:#fff;border-radius:26px;padding:26px;position:relative;overflow:hidden}
+.menu::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-80px;background:radial-gradient(circle,#ffffff22,transparent 70%)}
+.menu h3{font-size:28px}.menu .px{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 16px}.menu .px b{font:700 40px Fredoka;color:var(--gold);white-space:nowrap}
+.jl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.jl li{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;border-radius:999px;padding:7px 13px 7px 8px;font-weight:700;font-size:15px}
+.jl i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 #0002,0 0 0 2px #ffffff40}
+.menu a{color:var(--gold);font-weight:800}
+@media(max-width:860px){.concept .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band concept" id="jus"><div class="wrap">
+  <div>
+    <h2>Le concept</h2>
+    <p>ROYAL DAY, c'est la journée où la marque <strong>Royal Juice</strong> réunit sa communauté autour de ce qu'elle fait de mieux : des jus naturels et frais. Au menu, des défis en équipe, une chasse au trésor, de la musique et des moments de convivialité.</p>
+    <p class="mut">Pour cette deuxième édition, seulement <strong>70 places</strong> sont ouvertes. Un billet Duo compte pour deux places.</p>
+  </div>
+  <div class="menu">
+    <h3>Nos jus</h3>
+    <div class="px"><b>500 FCFA</b><span>la bouteille de 500 ml · tous les parfums</span></div>
+    <ul class="jl" id="jl"></ul>
+    <p style="margin:0">Commandes sur WhatsApp : <a href="https://wa.me/237657600201">657 60 02 01</a><br><small style="opacity:.8">Paiement : MoMo 671 60 06 33 · OM 657 60 02 01</small></p>
+  </div>
+</div></section>
+
+<style>
+.prog{background:var(--or);color:#fff}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.plist div{background:#ffffff1c;border:1px solid #ffffff38;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.plist svg{width:40px;height:40px;flex:none;background:#fff;color:var(--or);border-radius:12px;padding:8px}
+.plist b{font:600 19px Fredoka;display:block;margin-bottom:2px}
+.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.extras div{background:var(--deep);border-radius:18px;padding:22px}.extras h3{font-size:24px;color:var(--gold);margin-bottom:6px}
+@media(max-width:860px){.plist{grid-template-columns:1fr 1fr}}@media(max-width:560px){.plist,.extras{grid-template-columns:1fr}}
+</style>
+<section class="band prog" id="programme"><div class="wrap">
+  <h2>Au programme</h2>
+  <div class="plist">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><span><b>Chasse au trésor</b>Des indices cachés partout sur le site.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5s6 2 6 5"/></svg><span><b>Jeux et challenges en équipe</b>Formez votre équipe et visez la victoire.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Animations et musique</b>Une ambiance festive tout l'après-midi.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg><span><b>Partage et convivialité</b>Rencontres, discussions et bonne humeur.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-2 2.5 2.5 0 1 1 4.5 2"/></svg><span><b>Surprises et cadeaux</b>Des lots à gagner tout au long de la journée.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Séances photos</b>Un coin photo pour immortaliser le moment.</span></div>
+  </div>
+  <div class="extras">
+    <div><h3>Buffet offert</h3>Un buffet est proposé à tous les participants, quelle que soit la catégorie de billet.</div>
+    <div><h3>Offre spéciale Royal Juice</h3>Tous nos jus à 500 FCFA la bouteille de 500 ml (½ litre).</div>
+  </div>
+</div></section>
+
+<style>
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.tk{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tk h3{font-size:28px}.tk .pr{font:700 40px Fredoka;margin:12px 0 2px;white-space:nowrap}.tk .pr small{font-size:18px;color:var(--mute)}
+.tk ul{padding:0;margin:16px 0 22px;list-style:none;flex:1}.tk li{padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.tk li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:3px solid var(--leaf);border-bottom:3px solid var(--leaf);transform:rotate(-45deg)}
+.tk.vip{border-color:var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 14%,var(--card)),var(--card) 45%)}
+.tk .tag{position:absolute;top:18px;right:18px}.tk.vip .tag{background:var(--gold);color:#3b2500}
+.tk .btn{width:100%}
+@media(max-width:860px){.tix{grid-template-columns:1fr}}
+.suivi{background:var(--soft)}.sform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:20px;max-width:820px}
+@media(max-width:640px){.sform{grid-template-columns:1fr}}
+#sres{margin-top:16px;max-width:820px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+</style>
+<section class="band" id="billets"><div class="wrap">
+  <h2>Choisissez votre billet</h2>
+  <p class="mut">Le paiement se fait par Orange Money (code USSD). Votre billet avec QR Code vous est envoyé sur WhatsApp dès que le paiement est validé.</p>
+  <div class="tix" id="tix"></div>
+</div></section>
+
+<section class="band suivi" id="suivi"><div class="wrap">
+  <h2>Suivre ma réservation</h2>
+  <p class="mut">Entrez votre référence et votre numéro WhatsApp pour voir où en est votre paiement ou retrouver votre billet.</p>
+  <form class="sform" id="sform" novalidate>
+    <div><label for="s-ref">Référence de réservation</label><input id="s-ref" placeholder="RJ-7K2M9Q" autocomplete="off"></div>
+    <div><label for="s-tel">Numéro WhatsApp</label><input id="s-tel" inputmode="tel" placeholder="6XX XX XX XX"></div>
+    <button class="btn gr" type="submit">Vérifier</button>
+  </form>
+  <div id="sres"></div>
+</div></section>
+
+<style>
+.faq details{border-bottom:2px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;font:600 19px Fredoka;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--or);font-size:26px;line-height:.8}.faq details[open] summary::after{content:"–"}.faq p{margin:0 0 16px;max-width:70ch}
+</style>
+<section class="band faq" id="faq"><div class="wrap" style="max-width:900px">
+  <h2 style="margin-bottom:14px">Questions fréquentes</h2>
+  <details><summary>Comment payer mon billet ?</summary><p>Après le formulaire, le site vous donne le code USSD qui correspond à votre billet. Composez-le sur votre téléphone, validez avec votre code secret, puis faites une capture d'écran du message de confirmation et envoyez-la sur le site.</p></details>
+  <details><summary>Quand vais-je recevoir mon billet ?</summary><p>Dès que l'équipe a vérifié votre capture. Le billet, avec son QR Code, arrive sur votre WhatsApp. Vous pouvez aussi le retrouver dans « Suivre ma réservation ».</p></details>
+  <details><summary>Comment fonctionne le billet Duo ?</summary><p>Un seul billet, un seul QR Code, valable pour deux personnes. Chaque participant peut entrer une seule fois. Le billet compte pour deux places sur les 70.</p></details>
+  <details><summary>Que se passe-t-il si mon paiement est refusé ?</summary><p>Vous êtes prévenu avec le motif du refus, et votre dossier reste enregistré. Contactez l'organisation sur WhatsApp pour régulariser.</p></details>
+  <details><summary>Puis-je montrer mon QR Code à quelqu'un avant l'événement ?</summary><p>Oui, l'ouvrir ou le scanner chez vous ne l'utilise pas. Seul le scan fait par l'équipe à l'entrée le marque comme utilisé. Ne le partagez quand même pas publiquement : la première personne qui se présente avec passe.</p></details>
+  <details><summary>Le buffet est-il compris ?</summary><p>Oui, le buffet est proposé à tous les participants.</p></details>
+</div></section>
+</main>
+
+<!-- ============ ADMIN ============ -->
+<style>
+.app{background:var(--soft);min-height:80vh}
+.login{max-width:420px;margin:6vh auto;background:var(--card);border-radius:24px;padding:28px;border:2px solid var(--line)}
+.login h2{font-size:30px;margin-bottom:6px}.demo{font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:14px 0}
+.abar .row>*{flex:0 0 auto}.abar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.st{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}.st b{font:700 32px Fredoka;display:block;line-height:1.1}.st span{font-size:14px;color:var(--mute);font-weight:700}
+.st.hl{background:var(--deep);color:#fff;border-color:var(--deep)}.st.hl span{color:#cfe8c8}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;gap:10px;margin-bottom:12px}@media(max-width:640px){.tools{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--mute);background:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.sample{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<main id="v-admin" class="hide app"><div class="band"><div class="wrap" id="admin-root"></div></div></main>
+
+<!-- ============ CONTROLE ============ -->
+<style>
+.ctrl{max-width:640px;margin:0 auto}
+.scanbox{background:var(--card);border-radius:24px;padding:22px;border:2px solid var(--line);margin-bottom:16px}
+.vf{position:absolute;inset:0;margin:auto;width:min(62%,300px);aspect-ratio:1;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 999px #0006;pointer-events:none}.scanbox video{width:100%;border-radius:16px;background:#000;display:block;max-height:60vh}
+.res{border-radius:24px;padding:22px;color:#fff;margin-bottom:16px}.res.g{background:var(--ok)}.res.r{background:var(--red)}
+.res h3{font-size:34px;margin-bottom:8px}.res dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0}.res dt{opacity:.85}.res dd{margin:0;font-weight:800}
+.res .btn{background:#fff;color:#0d4d28}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+</style>
+<main id="v-controle" class="hide app"><div class="band"><div class="wrap" id="ctrl-root"></div></div></main>
+
+<!-- ============ BILLET ============ -->
+<style>
+.ticket{max-width:430px;margin:0 auto;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #0003;color:var(--ink)}
+.ticket .hd{background:radial-gradient(120% 100% at 80% 0%,#2f8a1d,var(--deep));color:#fff;padding:22px;text-align:center}
+.ticket .hd img{width:170px;background:#fff;border-radius:18px;padding:8px}.ticket .hd h3{font-size:30px;margin-top:12px}
+.ticket .bd{padding:22px;position:relative}.ticket .bd::before,.ticket .bd::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--soft)}.ticket .bd::before{left:-14px}.ticket .bd::after{right:-14px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px}.ticket dt{color:var(--mute);font-size:14px}.ticket dd{margin:0;font-weight:800}
+.qr{background:#fff;padding:6px;border-radius:18px;width:max-content;margin:0 auto}.qr canvas,.qr img{display:block;width:240px;height:240px;image-rendering:pixelated}
+.cat{font:700 15px Fredoka;letter-spacing:.02em;padding:6px 14px;border-radius:999px;background:var(--or);color:#fff}.cat.vip{background:var(--gold);color:#3b2500}.cat.duo{background:var(--leaf)}
+</style>
+<main id="v-billet" class="hide app"><div class="band"><div class="wrap" id="billet-root"></div></div></main>
+
+<style>
+footer{background:var(--deep);color:#e7f2e2}footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer img{width:180px;background:#fff;border-radius:16px;padding:8px}footer h3{font-size:20px;color:var(--gold);margin-bottom:8px}
+footer a{color:#fff}footer button{background:none;border:0;color:#fff;text-decoration:underline;font:15px Nunito;cursor:pointer;padding:6px 0;min-height:36px;display:block}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band"><div class="wrap">
+  <div><img src="logo.webp" alt="Royal Juice"><p>Jus naturels, frais et pressés au Cameroun.</p></div>
+  <div><h3>Contact</h3><p>WhatsApp organisateur :<br><a href="https://wa.me/237657600201">+237 657 60 02 01</a></p><p>Le Rocher, Bonabéri – Douala<br>Samedi 30 janvier 2027 · 13h</p></div>
+  <div><h3>Espace organisation</h3><button data-route="admin">Administration</button><button data-route="controle">Contrôle des entrées</button><button data-route="">Retour au site</button></div>
+</div></footer>
+
+<!-- MODALES -->
+<style>
+.mod{position:fixed;inset:0;z-index:80;background:#0a1a0bcc;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.mod .pn{background:var(--bg);border-radius:26px;width:min(620px,100%);padding:24px;position:relative;margin:auto 0}
+.mod .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;cursor:pointer}
+.steps{display:flex;gap:6px;margin:4px 50px 18px 0}.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}.steps i.on{background:var(--or)}
+.ussd{background:var(--deep);color:#fff;border-radius:18px;padding:18px;text-align:center;margin:14px 0}
+.ussd code{font:700 clamp(18px,4.6vw,26px) ui-monospace,Menlo,monospace;display:block;margin:6px 0 14px;overflow-wrap:anywhere;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 200px}
+.drop{border:3px dashed var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer;display:block}.drop:hover{border-color:var(--or)}
+.prev{max-width:100%;max-height:340px;border-radius:14px;display:block;margin:12px auto}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 16px Nunito;cursor:pointer;min-height:44px}.op img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}.op.on{border-color:var(--or);box-shadow:0 0 0 3px #f2610f33}
+.benef{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:12px;margin:0 0 14px;display:grid;gap:2px}.benef small{opacity:.8}.benef b{font:700 24px Fredoka;color:#fff}.benef span{font-size:14px;opacity:.85}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.ol{counter-reset:s;list-style:none;padding:0}.ol li{counter-increment:s;padding:6px 0 6px 36px;position:relative}.ol li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.lb{position:fixed;inset:0;z-index:95;background:#000e;overflow:auto;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.lb img{max-width:96vw;max-height:94vh}.lb.z{display:block;cursor:zoom-out}.lb.z img{max-width:none;max-height:none;width:180%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;z-index:99;max-width:92vw}
+</style>
+<div id="mod" class="mod hide" role="dialog" aria-modal="true"><div class="pn"><button class="x" aria-label="Fermer" id="mx">×</button><div id="mbody"></div></div></div>
+<div id="lb" class="lb hide"><img alt="Preuve de paiement agrandie"></div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+/* ---------- CONFIG ---------- */
+const CFG=window.RJ_CONFIG||{};
+const EVENT={name:'ROYAL DAY – Édition 2',date:'Samedi 30 janvier 2027',heure:'13h00',lieu:'Le Rocher, Bonabéri – Douala',start:new Date('2027-01-30T13:00:00+01:00'),cap:70,orga:'237657600201'};
+const SITE=(CFG.SITE_URL||location.origin).replace(/\/+$/,'');
+const TYPES={
+  standard:{label:'Standard',price:5000,seats:1,perks:['Accès à toutes les activités','Buffet compris','Offre spéciale Royal Juice']},
+  vip:{label:'VIP',price:7000,seats:1,perks:['Tout le billet Standard','Offres premium Royal Juice','Espace et service privilégiés']},
+  duo:{label:'Duo',price:8000,seats:2,perks:['Valable pour 2 personnes','Buffet compris pour les deux','Offre spéciale Royal Juice']}
+};
+const PAY={
+  om:{label:'Orange Money',logo:'om.webp',benef:'Anaïs Tchouling',num:'657600201'},
+  momo:{label:'MTN MoMo',logo:'momo.webp',benef:'Kobo Anne Kevine',num:'671600633'}
+};
+const ST={awaiting:['EN ATTENTE DE PAIEMENT','s-wait'],pending:['EN ATTENTE DE VÉRIFICATION','s-pend'],validated:['PAIEMENT VALIDÉ','s-ok'],rejected:['PAIEMENT REJETÉ','s-ko']};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa=n=>Number(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+const dt=iso=>{const d=new Date(iso);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const pill=s=>`<span class="pill ${ST[s][1]}">${ST[s][0]}</span>`;
+const normTel=t=>{let s=String(t||'').replace(/[\s.\-()]/g,'');s=s.replace(/^(\+?237|00237)/,'');return s};
+const okTel=t=>/^6\d{8}$/.test(normTel(t));
+const fmtTel=t=>{const s=normTel(t);return s.length===9?`${s[0]} ${s.slice(1,3)} ${s.slice(3,5)} ${s.slice(5,7)} ${s.slice(7)}`:s};
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('hide'),3800)}
+const namesOf=p=>p.p2?`${p.p1.prenom} ${p.p1.nom} & ${p.p2.prenom} ${p.p2.nom}`:`${p.p1.prenom} ${p.p1.nom}`;
+const one=x=>Array.isArray(x)?x[0]||null:x||null;
+const busy=(btn,on,txt)=>{if(!btn)return;if(on){btn.dataset.t=btn.innerHTML;btn.disabled=true;btn.innerHTML=txt||'Patientez…'}else{btn.disabled=false;if(btn.dataset.t)btn.innerHTML=btn.dataset.t}};
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- SUPABASE ---------- */
+const READY=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/VOTRE|XXXX/i.test(CFG.SUPABASE_URL+CFG.SUPABASE_ANON_KEY)&&window.supabase);
+const sb=READY?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+if(!READY){const n=$('#cfgwarn');n&&n.classList.remove('hide')}
+async function rpc(fn,args){if(!sb)throw new Error('Site non configuré : renseignez config.js');const {data,error}=await sb.rpc(fn,args||{});if(error)throw new Error(error.message||'Erreur réseau, réessayez.');return data}
+const errMsg=e=>(e&&e.message||'Erreur réseau, réessayez.').replace(/^.*?ERROR:\s*/,'');
+
+let session=null;
+async function loadSession(){if(!sb)return;try{const {data}=await sb.auth.getSession();if(data.session){const s=await rpc('my_staff');session=s?{name:s.name,role:s.role,email:s.email}:null;if(!s)await sb.auth.signOut()}}catch(e){session=null}}
+
+/* ---------- ROUTAGE ---------- */
+const views=['public','admin','controle','billet'];let current=null;
+let viewToken=new URLSearchParams(location.search).get('billet');
+function route(){let h=location.hash.slice(1);if(viewToken&&!h)h='billet';if(!views.includes(h)||h==='public')h='public';
+  const roots={admin:'#admin-root',controle:'#ctrl-root',billet:'#billet-root'};
+  views.forEach(v=>{$('#v-'+v).classList.toggle('hide',v!==h);if(v!==h&&roots[v])$(roots[v]).innerHTML=''});current=h;
+  if(h==='public')renderPublic();if(h==='admin')renderAdmin();if(h==='controle')renderCtrl();if(h==='billet')renderBillet();
+  if(h!=='controle')stopCam();if(h!=='admin')clearInterval(adminTimer);window.scrollTo(0,0)}
+function go(h){if(h!=='billet'&&location.search){history.replaceState(null,'',location.pathname+(h?'#'+h:''));if(h!=='billet')viewToken=null;route();return}
+  if(('#'+h)===location.hash||(!h&&!location.hash))route();else location.hash=h}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){if(current!=='public'){viewToken=null;history.pushState(null,'',location.pathname);route()}setTimeout(()=>document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'}),30)}
+  const r=e.target.closest('[data-route]');if(r){if(r.dataset.route!=='billet')viewToken=null;go(r.dataset.route)}
+});
+
+/* ---------- PUBLIC ---------- */
+let leftSeats=null;
+async function refreshSeats(){try{leftSeats=await rpc('seats_left')}catch(e){}if(current==='public')renderPublic()}
+function renderPublic(){
+  const l=leftSeats;
+  if(l===null){$('#jbar').style.width='0';$('#jtxt').textContent='Chargement des places…'}
+  else{const u=EVENT.cap-l;$('#jbar').style.width=(u/EVENT.cap*100)+'%';$('#jtxt').textContent=l>0?`Plus que ${l} place${l>1?'s':''} sur ${EVENT.cap}`:'Complet : toutes les places sont réservées'}
+  $('#tix').innerHTML=Object.entries(TYPES).map(([k,t])=>{const full=l!==null&&l<t.seats;return `<div class="tk ${k}">
+    <span class="pill tag ${k==='vip'?'':'s-ok'}">${k==='vip'?'Premium':k==='duo'?'2 personnes':'Le classique'}</span>
+    <h3>${t.label.toUpperCase()}</h3><div class="pr">${fcfa(t.price).replace(' FCFA','')} <small>FCFA</small></div>
+    <div class="mut">${t.seats===2?'pour 2 personnes':'pour 1 personne'}</div>
+    <ul>${t.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <button class="btn ${k==='duo'?'gr':''}" data-buy="${k}" ${full?'disabled':''} ${k==='vip'?'style="background:var(--gold);color:#3b2500"':''}>${full?'Complet':'Acheter mon billet'}</button></div>`}).join('');
+}
+function tick(){const ms=EVENT.start-Date.now();if(ms<=0){$('#cd').innerHTML='<div style="min-width:auto;padding:12px 16px"><b style="font-size:22px">C\'est le grand jour !</b></div>';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('#cd').innerHTML=[[d,'jours'],[h,'heures'],[m,'min'],[s,'sec']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('')}
+tick();setInterval(tick,1000);
+const JUS=[['Ananas simple','#f6c431'],['Ananas passion','#f0a01a'],['Pastèque','#e8344e'],['Ananas gingembre','#e2c22a'],['Ananas menthe','#9ccf3b'],['Baobab au lait','#efe6d2'],['Baobab datte','#c99a6a'],['Menthe au lait','#cfe8c4'],['Yaourt','#f7f3ea'],['Corossol','#eeeed6'],['Orange','#f5890f'],['Boisson détox','#6fae2e'],['Cocktail','#e2603a']];
+$('#jl').innerHTML=JUS.map(([n,c])=>`<li><i style="background:${c}"></i>${n}</li>`).join('');
+
+/* ---------- MODALE ---------- */
+const mod=$('#mod');let onClose=null;
+function openM(html){$('#mbody').innerHTML=html;mod.classList.remove('hide');document.body.style.overflow='hidden';mod.scrollTop=0}
+function closeM(){mod.classList.add('hide');document.body.style.overflow='';if(onClose){const f=onClose;onClose=null;f()}}
+$('#mx').onclick=closeM;mod.addEventListener('click',e=>{if(e.target===mod)closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').classList.contains('hide'))$('#lb').classList.add('hide');else if(!mod.classList.contains('hide'))closeM()}});
+const steps=n=>`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const lb=$('#lb');lb.onclick=()=>{if(lb.classList.contains('z')){lb.classList.remove('z');lb.classList.add('hide')}else lb.classList.add('z')};
+function zoom(src){lb.querySelector('img').src=src;lb.classList.remove('hide','z')}
+
+/* Étape 1 — formulaire */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(b)formStep(b.dataset.buy)});
+function fld(id,lab,opt={}){return `<div class="f"><label for="${id}">${lab}${opt.req===false?' <span class="mut" style="font-weight:600">(facultatif)</span>':''}</label><input id="${id}" ${opt.tel?'inputmode="tel" placeholder="6XX XX XX XX" autocomplete="tel"':''} ${opt.mail?'type="email" inputmode="email" autocomplete="email"':''} ${opt.ac?`autocomplete="${opt.ac}"`:''} maxlength="${opt.mail?120:60}"><div class="err" id="${id}-e"></div></div>`}
+function formStep(type){
+  const t=TYPES[type];if(leftSeats!==null&&leftSeats<t.seats){toast('Désolé, il ne reste plus assez de places.');return}
+  const duo=type==='duo';
+  openM(`${steps(1)}<h2 style="font-size:30px">Billet ${t.label} · <span class="nb">${fcfa(t.price)}</span></h2><p class="mut" style="margin:6px 0 16px">Remplissez vos informations. Votre billet sera envoyé sur le numéro WhatsApp indiqué.</p>
+  <form id="bf" novalidate>
+  ${duo?'<h3 style="font-size:19px;margin:6px 0 10px">Participant 1</h3>':''}
+  <div class="grid2">${fld('f-nom','Nom',{ac:'family-name'})}${fld('f-prenom','Prénom',{ac:'given-name'})}</div>
+  ${fld('f-tel','Numéro WhatsApp',{tel:1})}
+  ${duo?`<h3 style="font-size:19px;margin:6px 0 10px">Participant 2</h3><div class="grid2">${fld('f-nom2','Nom')}${fld('f-prenom2','Prénom')}</div>${fld('f-tel2','Numéro WhatsApp',{tel:1,req:false})}`:''}
+  ${fld('f-mail','Adresse e-mail',{mail:1,req:false})}
+  <div class="err" id="bf-e"></div>
+  <button class="btn" type="submit" style="width:100%">Continuer vers le paiement</button></form>`);
+  $('#bf').onsubmit=async e=>{e.preventDefault();
+    const v=id=>($('#'+id)?.value||'').trim();let ok=true;
+    const chk=(id,cond,msg)=>{const el=$('#'+id);if(!el)return;const bad=!cond(v(id));el.classList.toggle('inv',bad);$('#'+id+'-e').textContent=bad?msg:'';if(bad&&ok){el.focus();ok=false}};
+    const nm=x=>x.length>=2&&x.length<=60&&/^[\p{L}' .\-]+$/u.test(x);
+    chk('f-nom',nm,'Entrez un nom valide.');chk('f-prenom',nm,'Entrez un prénom valide.');chk('f-tel',okTel,'Numéro camerounais à 9 chiffres commençant par 6.');
+    if(duo){chk('f-nom2',nm,'Entrez le nom du 2e participant.');chk('f-prenom2',nm,'Entrez le prénom du 2e participant.');chk('f-tel2',x=>!x||okTel(x),'Numéro invalide.')}
+    chk('f-mail',x=>!x||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x),'Adresse e-mail invalide.');
+    if(!ok)return;
+    const info={p1:{nom:v('f-nom'),prenom:v('f-prenom'),phone:normTel(v('f-tel'))},p2:duo?{nom:v('f-nom2'),prenom:v('f-prenom2'),phone:normTel(v('f-tel2'))}:null,email:v('f-mail')};
+    const btn=e.submitter||$('#bf button[type=submit]');busy(btn,true,'Enregistrement…');
+    try{const r=await rpc('create_booking',{p_type:type,p_info:info});
+      const b={...r,payment_method:null,ussd_code:'',names:namesOf({p1:{...info.p1,nom:info.p1.nom.toUpperCase()},p2:info.p2&&{...info.p2,nom:info.p2.nom.toUpperCase()}})};
+      store.set('rj-last',{ref:b.booking_reference,phone:b.phone});refreshSeats();payStep(b)}
+    catch(x){busy(btn,false);$('#bf-e').textContent=errMsg(x)}
+  };
+}
+/* Étape 2 — choix de l'opérateur et paiement USSD */
+function payStep(b){const t=TYPES[b.ticket_type];
+  const opt=k=>`<button class="op ${b.payment_method===k?'on':''}" data-op="${k}" aria-pressed="${b.payment_method===k}"><img src="${PAY[k].logo}" alt=""><span>${PAY[k].label}</span></button>`;
+  const P=b.payment_method&&PAY[b.payment_method];
+  openM(`${steps(2)}<h2 style="font-size:30px">Paiement de votre billet</h2>
+  <p style="margin:8px 0 14px">Réservation <strong>${esc(b.booking_reference)}</strong> · Billet <strong>${t.label}</strong> · <strong class="nb">${fcfa(b.amount)}</strong></p>
+  <p style="font-weight:800;margin:0 0 8px">Choisissez votre moyen de paiement</p>
+  <div class="ops">${opt('om')}${opt('momo')}</div><div class="err" id="op-e"></div>
+  ${P?`<div class="ussd"><small>Code USSD ${esc(P.label)} à composer</small><code id="ucode">${esc(b.ussd_code)}</code>
+    <div class="benef"><small>Nom du bénéficiaire</small><b>${esc(P.benef)}</b><span>Compte ${esc(P.label)} · ${esc(fmtTel(P.num))}</span></div>
+    <div class="row"><button class="btn" id="ucopy">Copier le code USSD</button><a class="btn gh" style="color:#fff" href="tel:${encodeURIComponent(b.ussd_code)}">Lancer le code</a></div></div>
+  <ol class="ol"><li>Touchez « Lancer le code » ou composez-le dans votre application Téléphone.</li><li>Avant de valider, <strong>vérifiez que le nom affiché est bien ${esc(P.benef)}</strong> et que le montant est de <strong class="nb">${fcfa(b.amount)}</strong>.</li><li>Validez avec votre code secret, puis faites une <strong>capture d'écran</strong> du message de confirmation.</li><li>Revenez ici pour l'envoyer.</li></ol>
+  <p class="mut" style="font-size:14px">Si le bouton ne lance rien (fréquent sur iPhone et sur ordinateur), copiez le code et collez-le dans le clavier de votre téléphone, ou tapez-le à la main.</p>
+  <button class="btn gr" id="paid" style="width:100%;margin-top:6px">J'ai payé, j'envoie ma preuve</button>`:'<p class="mut" style="text-align:center;margin:18px 0 6px">Le code à composer s\'affiche dès que vous choisissez.</p>'}
+  <p class="mut" style="font-size:14px;text-align:center;margin-top:10px">Notez votre référence <strong>${esc(b.booking_reference)}</strong> : vous pourrez reprendre plus tard avec « Suivre ma réservation ».</p>`);
+  document.querySelectorAll('[data-op]').forEach(x=>x.onclick=async()=>{const k=x.dataset.op;if(k===b.payment_method)return;document.querySelectorAll('[data-op]').forEach(y=>y.disabled=true);
+    try{const r=await rpc('set_payment_method',{p_id:b.id,p_key:b.access_key,p_method:k});b.payment_method=r.payment_method;b.ussd_code=r.ussd_code;payStep(b);setTimeout(()=>$('#ucode')?.scrollIntoView({behavior:'smooth',block:'center'}),40)}
+    catch(e){document.querySelectorAll('[data-op]').forEach(y=>y.disabled=false);$('#op-e').textContent=errMsg(e)}});
+  if(!P)return;
+  $('#ucopy').onclick=async()=>{try{await navigator.clipboard.writeText(b.ussd_code);toast('Code USSD copié')}catch(e){const r=document.createRange();r.selectNodeContents($('#ucode'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Code sélectionné : copiez-le avec votre appareil')}};
+  $('#paid').onclick=()=>proofStep(b);
+}
+/* Étape 3 — preuve */
+function compress(file){return new Promise((res,rej)=>{if(!file.type.startsWith('image/'))return rej('Choisissez une image (PNG ou JPG).');if(file.size>15*1024*1024)return rej('Image trop lourde (15 Mo maximum).');
+  const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(bl=>bl?res({blob:bl,url:c.toDataURL('image/jpeg',.6)}):rej('Image illisible, essayez une autre capture.'),'image/jpeg',.8)};im.onerror=()=>rej('Image illisible : faites une capture d\'écran au format PNG ou JPG.');im.src=u})}
+function proofStep(b){let data=null;
+  openM(`${steps(3)}<h2 style="font-size:30px">Envoyez votre preuve de paiement</h2><p class="mut" style="margin:6px 0 14px">Réservation ${esc(b.booking_reference)} · ${fcfa(b.amount)} · ${esc(PAY[b.payment_method].label)}</p>
+  <label class="drop" for="pf"><strong>Choisir la capture d'écran</strong><br><span class="mut">PNG ou JPG</span></label>
+  <input type="file" id="pf" accept="image/*" class="hide"><div class="err" id="pf-e"></div><img id="pv" class="prev hide" alt="Aperçu de la capture">
+  <button class="btn" id="ps" disabled style="width:100%;margin-top:12px">Envoyer ma preuve de paiement</button>
+  <button class="btn gh sm" id="pback" style="width:100%;margin-top:10px">Revenir au code de paiement</button>`);
+  $('#pback').onclick=()=>payStep(b);
+  $('#pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#pf-e').textContent='';try{data=await compress(f);$('#pv').src=data.url;$('#pv').classList.remove('hide');$('#ps').disabled=false}catch(m){$('#pf-e').textContent=m;data=null;$('#ps').disabled=true}};
+  $('#ps').onclick=async()=>{if(!data)return;const btn=$('#ps');busy(btn,true,'Envoi en cours…');
+    try{const path=`${b.id}/${Date.now()}.jpg`;
+      const up=await sb.storage.from('proofs').upload(path,data.blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw new Error(up.error.message);
+      await rpc('submit_proof',{p_id:b.id,p_key:b.access_key,p_path:path});b.payment_status='pending';doneStep(b)}
+    catch(x){busy(btn,false);$('#pf-e').textContent=errMsg(x)}};
+}
+const orgaMsg=b=>`Nouvelle preuve de paiement – ${EVENT.name}\nRéférence : ${b.booking_reference}\nParticipant : ${b.names}\nTéléphone : +237 ${fmtTel(b.phone)}\nCatégorie : ${TYPES[b.ticket_type].label}\nMontant : ${fcfa(b.amount)}\nPayé via : ${PAY[b.payment_method].label}\nDossier : ${SITE}/#admin (rechercher ${b.booking_reference})\n(Capture jointe ci-dessous)`;
+/* Étape 4 — confirmation */
+function doneStep(b){
+  openM(`${steps(4)}<h2 style="font-size:30px">Preuve reçue, merci !</h2>
+  <p style="margin:10px 0">${pill('pending')}</p>
+  <p>L'équipe Royal Juice va vérifier votre paiement. Dès validation, votre billet avec QR Code sera envoyé sur WhatsApp au <strong class="nb">+237 ${esc(fmtTel(b.phone))}</strong>.</p>
+  <div class="box" style="margin:14px 0"><strong>Dernière étape : prévenir l'organisateur</strong><p style="margin:6px 0 12px" class="mut">Le message est déjà rédigé. Ajoutez votre capture dans la conversation WhatsApp avant d'envoyer.</p>
+  <a class="btn gr" style="width:100%" href="https://wa.me/${EVENT.orga}?text=${encodeURIComponent(orgaMsg(b))}" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>
+  <p class="mut" style="font-size:14px">Votre référence : <strong>${esc(b.booking_reference)}</strong>. Retrouvez votre billet à tout moment dans « Suivre ma réservation ».</p>`);
+  onClose=()=>refreshSeats();
+}
+
+/* Suivi participant */
+(()=>{const l=store.get('rj-last');if(l){$('#s-ref').value=l.ref||'';$('#s-tel').value=l.phone?fmtTel(l.phone):''}})();
+$('#sform').onsubmit=async e=>{e.preventDefault();const ref=$('#s-ref').value.trim().toUpperCase(),tel=normTel($('#s-tel').value),R=$('#sres'),btn=$('#sform button');
+  if(!ref||!okTel(tel)){R.innerHTML='<div class="box">Entrez votre référence (RJ-…) et votre numéro WhatsApp.</div>';return}
+  busy(btn,true,'Recherche…');let b=null;try{b=await rpc('lookup_booking',{p_ref:ref,p_phone:tel})}catch(x){busy(btn,false);R.innerHTML=`<div class="box">${esc(errMsg(x))}</div>`;return}busy(btn,false);
+  if(!b){R.innerHTML='<div class="box">Aucune réservation ne correspond à cette référence et à ce numéro. Vérifiez la saisie.</div>';return}
+  let act='';
+  if(b.payment_status==='awaiting'&&b.access_key)act='<button class="btn sm" id="s-pay">Continuer le paiement</button>';
+  if(b.payment_status==='validated')act='<button class="btn sm gr" id="s-bil">Voir mon billet</button>';
+  if(b.payment_status==='rejected')act=`<p><strong>Motif :</strong> ${esc(b.rejection_reason||'non précisé')}</p><a class="btn sm" href="https://wa.me/${EVENT.orga}?text=${encodeURIComponent('Bonjour, ma réservation '+b.booking_reference+' a été refusée. Je souhaite régulariser.')}" target="_blank" rel="noopener">Contacter l'organisateur</a>`;
+  R.innerHTML=`<div class="box"><p style="margin:0 0 8px"><strong>${esc(b.booking_reference)}</strong> · ${esc(b.names)} · Billet ${TYPES[b.ticket_type].label} · <span class="nb">${fcfa(b.amount)}</span></p><p style="margin:0 0 12px">${pill(b.payment_status)}</p>${act}</div>`;
+  $('#s-pay')&&($('#s-pay').onclick=()=>payStep(b));$('#s-bil')&&($('#s-bil').onclick=()=>{viewToken=b.qr_token;go('billet')});
+};
+
+/* ---------- AUTH ---------- */
+function loginForm(root,role,title){
+  root.innerHTML=`<form class="login" id="lf" novalidate><h2>${title}</h2><p class="mut">Accès réservé à l'organisation.</p>
+  <div class="f"><label for="l-mail">E-mail</label><input id="l-mail" type="email" autocomplete="username"></div>
+  <div class="f"><label for="l-pw">Mot de passe</label><input id="l-pw" type="password" autocomplete="current-password"></div><div class="err" id="l-e"></div>
+  <button class="btn gr" style="width:100%">Se connecter</button></form>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const btn=$('#lf button');if(!sb){$('#l-e').textContent='Site non configuré (config.js).';return}
+    busy(btn,true,'Connexion…');$('#l-e').textContent='';
+    const {error}=await sb.auth.signInWithPassword({email:$('#l-mail').value.trim().toLowerCase(),password:$('#l-pw').value});
+    if(error){busy(btn,false);$('#l-e').textContent=/invalid/i.test(error.message)?'E-mail ou mot de passe incorrect.':errMsg(error);return}
+    let s=null;try{s=await rpc('my_staff')}catch(x){}
+    if(!s){await sb.auth.signOut();busy(btn,false);$('#l-e').textContent='Ce compte n\'a pas accès à l\'espace organisation.';return}
+    session={name:s.name,role:s.role,email:s.email};
+    if(role==='admin'&&s.role!=='admin'){busy(btn,false);$('#l-e').textContent='Ce compte agent n\'a pas accès à l\'administration. Utilisez « Contrôle des entrées ».';return}
+    route()};
+}
+const bar=t=>`<div class="abar"><h2 style="font-size:34px">${t}</h2><div class="row" style="flex:0 1 auto"><span class="mut" style="align-self:center;font-weight:700">${esc(session.name)} · ${session.role==='admin'?'Administrateur':'Agent'}</span><button class="btn sm gh" id="lo">Déconnexion</button></div></div>`;
+document.addEventListener('click',async e=>{if(e.target.id==='lo'){stopCam();session=null;try{await sb.auth.signOut()}catch(x){}route()}});
+
+/* ---------- ADMIN ---------- */
+let fil={q:'',s:'all'},AB=[],adminTimer=0,adminLeft=null;
+async function loadAdmin(){const {data,error}=await sb.from('bookings').select('*, payment_proofs(*), tickets(*, ticket_entries(*))').order('created_at',{ascending:false}).limit(2000);
+  if(error)throw new Error(error.message);AB=data.map(b=>({...b,proof:(b.payment_proofs||[]).sort((x,y)=>y.submitted_at.localeCompare(x.submitted_at))[0]||null,ticket:one(b.tickets)}));
+  try{adminLeft=await rpc('seats_left')}catch(e){}}
+async function renderAdmin(){const root=$('#admin-root');
+  if(!session||session.role!=='admin')return loginForm(root,'admin','Administration');
+  if(!root.querySelector('.stats'))root.innerHTML=`${bar('Tableau de bord')}<div class="box">Chargement des réservations…</div>`;
+  try{await loadAdmin()}catch(e){root.innerHTML=`${bar('Tableau de bord')}<div class="box">Impossible de charger les données : ${esc(errMsg(e))}</div>`;return}
+  if(current!=='admin')return;
+  const B=AB,c=s=>B.filter(b=>b.payment_status===s).length,ty=k=>B.filter(b=>b.ticket_type===k).length;
+  const val=B.filter(b=>b.payment_status==='validated');
+  const usedEntries=B.reduce((a,b)=>a+(b.ticket?.ticket_entries?.length||0),0),fullyUsed=B.filter(b=>b.ticket?.ticket_status==='utilisé').length;
+  const taken=adminLeft===null?'—':EVENT.cap-adminLeft;
+  root.innerHTML=`${bar('Tableau de bord')}
+  <div class="stats">
+    <div class="st hl"><span>Inscriptions</span><b>${B.length}</b><span>${taken} places prises · ${adminLeft??'—'} libres</span></div>
+    <div class="st"><span>Billets Standard</span><b>${ty('standard')}</b></div><div class="st"><span>Billets VIP</span><b>${ty('vip')}</b></div><div class="st"><span>Billets Duo</span><b>${ty('duo')}</b></div>
+    <div class="st"><span>Paiements validés</span><b class="nb" style="font-size:26px">${fcfa(val.reduce((a,b)=>a+b.amount,0))}</b><span>${val.length} dossier${val.length>1?'s':''}</span></div>
+    <div class="st"><span>En attente de vérification</span><b style="color:var(--or)">${c('pending')}</b><span>${c('awaiting')} sans preuve</span></div>
+    <div class="st"><span>Paiements rejetés</span><b style="color:var(--red)">${c('rejected')}</b></div>
+    <div class="st"><span>Billets utilisés</span><b>${fullyUsed}</b><span>${usedEntries} entrée${usedEntries>1?'s':''} enregistrée${usedEntries>1?'s':''}</span></div>
+  </div>
+  <div class="tools"><input id="aq" placeholder="Rechercher : nom, téléphone, référence" value="${esc(fil.q)}"><select id="as">${[['all','Tous les statuts'],['pending','En attente de vérification'],['awaiting','En attente de paiement'],['validated','Validés'],['rejected','Rejetés']].map(([v,l])=>`<option value="${v}" ${fil.s===v?'selected':''}>${l}</option>`).join('')}</select><button class="btn sm gh" id="arf">Actualiser</button></div>
+  <div id="atab"></div><p class="sample">Mise à jour automatique toutes les 30 secondes.</p>`;
+  $('#aq').oninput=e=>{fil.q=e.target.value;tab()};$('#as').onchange=e=>{fil.s=e.target.value;tab()};$('#arf').onclick=()=>renderAdmin();
+  tab();clearInterval(adminTimer);adminTimer=setInterval(()=>{if(current==='admin'&&mod.classList.contains('hide')&&document.activeElement?.id!=='aq')renderAdmin()},30000);
+}
+function tab(){const q=fil.q.toLowerCase().trim();
+  const rows=AB.filter(b=>(fil.s==='all'||b.payment_status===fil.s)&&(!q||[b.booking_reference,namesOf(b.participant_information),b.phone].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.payment_status==='pending'?-1:0)-(b.payment_status==='pending'?-1:0)||b.created_at.localeCompare(a.created_at));
+  $('#atab').innerHTML=rows.length?`<table class="stack"><thead><tr><th>Référence</th><th>Participant</th><th>Téléphone</th><th>Catégorie</th><th>Paiement</th><th>Montant</th><th>Inscription</th><th>Statut</th><th></th></tr></thead><tbody>${rows.map(b=>`<tr>
+    <td><strong>${esc(b.booking_reference)}</strong></td><td>${esc(namesOf(b.participant_information))}</td><td class="nb">${esc(fmtTel(b.phone))}</td><td>${TYPES[b.ticket_type].label}</td><td class="nb">${b.payment_method?PAY[b.payment_method].label:'—'}</td><td class="n">${fcfa(b.amount)}</td><td class="nb">${dt(b.created_at)}</td><td>${pill(b.payment_status)}</td><td><button class="btn sm gh" data-open="${b.id}">Consulter</button></td></tr>`).join('')}</tbody></table>`:'<div class="box">Aucune réservation ne correspond.</div>';
+}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const b=AB.find(x=>x.id===o.dataset.open);b&&dossier(b)}});
+const ticketUrl=tok=>`${SITE}/?billet=${tok}`;
+const partMsg=(b,t)=>{const p=b.participant_information.p1;return `Bonjour ${p.prenom}, votre paiement pour ${EVENT.name} est validé.\n\nBillet ${TYPES[b.ticket_type].label} – ${namesOf(b.participant_information)}\nRéférence : ${t.ticket_reference}\nVotre billet et son QR Code : ${ticketUrl(t.qr_token)}\n\n${EVENT.date} à ${EVENT.heure}\n${EVENT.lieu}\nPrésentez le QR Code à l'entrée.${b.ticket_type==='duo'?' Il est valable pour vous deux.':''}\n\nÀ très vite ! L'équipe Royal Juice`};
+async function dossier(b){const p=b.participant_information,pr=b.proof,t=b.ticket;
+  const info=`<dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0">
+    <dt class="mut">Catégorie</dt><dd style="margin:0"><strong>${TYPES[b.ticket_type].label}</strong> · <span class="nb">${fcfa(b.amount)}</span></dd>
+    <dt class="mut">Participant 1</dt><dd style="margin:0">${esc(p.p1.prenom)} ${esc(p.p1.nom)} · <span class="nb">+237 ${esc(fmtTel(p.p1.phone))}</span></dd>
+    ${p.p2?`<dt class="mut">Participant 2</dt><dd style="margin:0">${esc(p.p2.prenom)} ${esc(p.p2.nom)}${p.p2.phone?` · <span class="nb">+237 ${esc(fmtTel(p.p2.phone))}</span>`:''}</dd>`:''}
+    ${p.email?`<dt class="mut">E-mail</dt><dd style="margin:0">${esc(p.email)}</dd>`:''}
+    <dt class="mut">Opérateur</dt><dd style="margin:0">${b.payment_method?`${PAY[b.payment_method].label} · bénéficiaire ${esc(PAY[b.payment_method].benef)}`:'Pas encore choisi'}</dd>
+    ${b.ussd_code?`<dt class="mut">Code USSD</dt><dd style="margin:0"><code style="overflow-wrap:anywhere">${esc(b.ussd_code)}</code></dd>`:''}
+    <dt class="mut">Inscription</dt><dd style="margin:0">${dt(b.created_at)}</dd>
+    ${pr?`<dt class="mut">Preuve envoyée</dt><dd style="margin:0">${dt(pr.submitted_at)}</dd>`:''}
+    ${pr?.reviewed_at?`<dt class="mut">Vérifiée</dt><dd style="margin:0">${dt(pr.reviewed_at)} par ${esc(pr.reviewed_by_name||'—')}</dd>`:''}
+  </dl>`;
+  let act='';
+  if(b.payment_status==='pending')act=`<div class="row" style="margin-top:14px"><button class="btn gr" id="dv">VALIDER LE PAIEMENT</button><button class="btn rd" id="dr">REJETER LE PAIEMENT</button></div><div class="err" id="dv-e"></div>
+    <div id="rj" class="hide" style="margin-top:12px"><label for="rr">Motif du rejet</label><textarea id="rr" rows="3" maxlength="300" placeholder="Ex. : montant incorrect, capture illisible…"></textarea><div class="err" id="rr-e"></div><button class="btn rd" id="drc" style="margin-top:8px;width:100%">Confirmer le rejet</button></div>`;
+  if(b.payment_status==='rejected')act=`<div class="box" style="margin-top:12px"><strong>Motif du rejet :</strong> ${esc(pr?.rejection_reason||'—')}<div class="row" style="margin-top:10px"><a class="btn sm" href="https://wa.me/237${esc(p.p1.phone)}?text=${encodeURIComponent(`Bonjour ${p.p1.prenom}, votre paiement pour ${EVENT.name} (réf. ${b.booking_reference}) n'a pas pu être validé. Motif : ${pr?.rejection_reason||''}. Contactez-nous pour régulariser.`)}" target="_blank" rel="noopener">Prévenir sur WhatsApp</a></div></div>`;
+  if(b.payment_status==='validated'&&t){const en=t.ticket_entries||[];act=`<div class="box" style="margin-top:12px"><strong>Billet ${esc(t.ticket_reference)}</strong> · statut : ${esc(t.ticket_status)} · entrées : ${en.length}/${b.seats}
+    <p class="mut" style="margin:6px 0 12px;font-size:14px">Envoyez le billet au participant (message prérempli, à valider dans WhatsApp) :</p>
+    <div class="row"><a class="btn gr sm" href="https://wa.me/237${esc(p.p1.phone)}?text=${encodeURIComponent(partMsg(b,t))}" target="_blank" rel="noopener">Envoyer le billet sur WhatsApp</a><button class="btn sm gh" id="dt">Voir le billet</button></div></div>`}
+  openM(`<h2 style="font-size:30px">Dossier ${esc(b.booking_reference)}</h2><p style="margin:8px 0 0">${pill(b.payment_status)}</p>${info}
+    ${pr?`<p style="margin:0 0 6px;font-weight:700">Capture du paiement <span class="mut" style="font-weight:600">(cliquez pour agrandir)</span></p><div id="dimgw" class="box mut">Chargement de la capture…</div>`:'<div class="box mut">Aucune preuve de paiement envoyée pour l\'instant.</div>'}${act}`);
+  onClose=()=>{if(current==='admin')renderAdmin()};
+  if(pr){const {data,error}=await sb.storage.from('proofs').createSignedUrl(pr.image_path,3600);const w=$('#dimgw');if(w){if(error||!data){w.textContent='Capture indisponible.'}else{w.outerHTML=`<img class="prev" id="dimg" src="${esc(data.signedUrl)}" alt="Capture de paiement" style="cursor:zoom-in;margin:0">`;$('#dimg').onclick=()=>zoom(data.signedUrl)}}}
+  $('#dt')&&($('#dt').onclick=()=>{viewToken=t.qr_token;onClose=null;closeM();go('billet')});
+  $('#dr')&&($('#dr').onclick=()=>{$('#rj').classList.remove('hide');$('#rr').focus()});
+  const reopen=async id=>{await loadAdmin();const nb=AB.find(x=>x.id===id);nb&&dossier(nb)};
+  $('#drc')&&($('#drc').onclick=async()=>{const r=$('#rr').value.trim();if(r.length<4){$('#rr-e').textContent='Indiquez un motif.';return}busy($('#drc'),true);
+    try{await rpc('reject_booking',{p_id:b.id,p_reason:r});toast('Paiement rejeté, dossier conservé');reopen(b.id)}catch(x){busy($('#drc'),false);$('#rr-e').textContent=errMsg(x)}});
+  $('#dv')&&($('#dv').onclick=async()=>{busy($('#dv'),true,'Validation…');
+    try{await rpc('validate_booking',{p_id:b.id});toast('Paiement validé : billet et QR Code générés');reopen(b.id)}catch(x){busy($('#dv'),false);$('#dv-e').textContent=errMsg(x)}});
+}
+
+/* ---------- QR ---------- */
+function qrCanvas(text,size=400){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),cell=size/(n+8);x.fillStyle='#fff';x.fillRect(0,0,size,size);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor((k+4)*cell),Math.floor((r+4)*cell),Math.ceil(cell),Math.ceil(cell));return c}
+function extractCode(raw){raw=String(raw||'').trim();if(!raw)return '';try{const u=new URL(raw);const b=u.searchParams.get('billet');if(b)return b}catch(e){}const m=raw.match(/\/billet\/([A-Za-z0-9_-]{16,})/);return m?m[1]:raw}
+let BD=null;try{if('BarcodeDetector' in window)BD=new BarcodeDetector({formats:['qr_code']})}catch(e){BD=null}
+function enhance(d){let lo=255,hi=0;const g=new Uint8ClampedArray(d.length/4);for(let i=0,k=0;i<d.length;i+=4,k++){const v=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000|0;g[k]=v;if(v<lo)lo=v;if(v>hi)hi=v}const sc=255/Math.max(1,hi-lo);for(let i=0,k=0;i<d.length;i+=4,k++){const v=(g[k]-lo)*sc;d[i]=d[i+1]=d[i+2]=v}return d}
+async function decodeImg(src,w,h){
+  if(BD){try{const r=await BD.detect(src);if(r[0]&&r[0].rawValue)return r[0].rawValue}catch(e){}}
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  for(const [crop,max] of [[1,1000],[1,1600],[1,700],[.6,1100],[.45,900],[1,2400],[.8,500]]){
+    const cw=w*crop,ch=h*crop,k=Math.min(1,max/Math.max(cw,ch));c.width=Math.max(1,cw*k|0);c.height=Math.max(1,ch*k|0);
+    x.drawImage(src,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);let d=x.getImageData(0,0,c.width,c.height).data;
+    let r=jsQR(d,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data;
+    r=jsQR(enhance(d),c.width,c.height,{inversionAttempts:'dontInvert'});if(r&&r.data)return r.data}
+  return null}
+function decodeFile(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=async()=>{try{const d=await decodeImg(im,im.naturalWidth,im.naturalHeight);URL.revokeObjectURL(u);d?res(d):rej()}catch(e){rej()}};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+
+/* ---------- BILLET (consultation publique, lecture seule) ---------- */
+const logoImg=new Image();logoImg.src='logo.webp';
+async function renderBillet(){const root=$('#billet-root');
+  if(!viewToken){root.innerHTML=`<div class="login" style="max-width:520px"><h2>Consulter un billet</h2><p class="mut">Importez la photo ou la capture du QR Code de votre billet. Consulter un billet ne l'utilise pas.</p>
+    <label class="drop" for="bq"><strong>Importer le QR Code</strong></label><input id="bq" type="file" accept="image/*" class="hide"><div class="err" id="bq-e"></div>
+    <p class="mut" style="font-size:14px;margin-top:14px">Vous avez votre référence de réservation ? Utilisez « Suivre ma réservation » sur la page d'accueil.</p><button class="btn gh sm" data-route="">Retour au site</button></div>`;
+    $('#bq').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=await decodeFile(f);viewToken=extractCode(d);renderBillet()}catch(x){$('#bq-e').textContent='QR Code illisible. Réessayez avec une image plus nette.'}};return}
+  root.innerHTML='<div class="box" style="max-width:430px;margin:0 auto">Chargement du billet…</div>';
+  let t=null;try{t=await rpc('get_ticket',{p_token:viewToken})}catch(e){root.innerHTML=`<div class="box" style="max-width:430px;margin:0 auto">${esc(errMsg(e))}</div>`;return}
+  if(!t){root.innerHTML=`<div class="login" style="max-width:520px"><h2>Billet introuvable</h2><p class="mut">Ce lien ne correspond à aucun billet valide. Vérifiez le lien reçu sur WhatsApp ou contactez l'organisateur.</p><button class="btn gh sm" data-route="">Retour au site</button></div>`;return}
+  const valid=t.payment_status==='validated',seats=t.seats,en=t.entries;
+  const status=!valid?'<span class="pill s-ko">BILLET NON VALIDE</span>':en>=seats?'<span class="pill s-used">UTILISÉ</span>':en?`<span class="pill s-pend">${en}/${seats} ENTRÉE</span>`:'<span class="pill s-ok">VALIDE</span>';
+  root.innerHTML=`<div class="ticket"><div class="hd"><img src="logo.webp" alt="Royal Juice"><h3>${EVENT.name}</h3><p style="margin:6px 0 0;opacity:.9">${EVENT.date} · ${EVENT.heure}<br>${EVENT.lieu}</p></div>
+    <div class="bd"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px"><span class="cat ${esc(t.ticket_type)}">${TYPES[t.ticket_type].label.toUpperCase()}</span>${status}</div>
+    <dl><dt>Participant${t.p2?'s':''}</dt><dd>${esc(t.p1.prenom)} ${esc(t.p1.nom)}${t.p2?`<br>${esc(t.p2.prenom)} ${esc(t.p2.nom)}`:''}</dd><dt>Billet</dt><dd>${esc(t.ticket_reference)}</dd><dt>Montant payé</dt><dd class="nb">${fcfa(t.amount)}</dd>${t.ticket_type==='duo'?'<dt>Entrées</dt><dd>2 personnes, une entrée chacune</dd>':''}</dl>
+    <div class="qr" id="tqr"></div><p class="mut" style="text-align:center;font-size:13px;margin:10px 0 0">Présentez ce QR Code à l'entrée. Le scanner chez vous ne l'utilise pas.</p>
+    <div class="row" style="margin-top:16px"><button class="btn sm" id="tpng">Télécharger le billet</button><button class="btn sm gh" data-route="">Retour au site</button></div></div></div>`;
+  $('#tqr').appendChild(qrCanvas(ticketUrl(t.qr_token),400));
+  $('#tpng').onclick=()=>{const u=drawTicket(t);const a=document.createElement('a');a.href=u;a.download=`Billet-RoyalDay-${t.ticket_reference}.png`;document.body.appendChild(a);a.click();a.remove();
+    openM(`<h2 style="font-size:26px">Votre billet</h2><p class="mut">Le téléchargement a démarré. S'il ne se lance pas : appui long sur l'image (mobile) ou clic droit (ordinateur), puis « Enregistrer l'image ».</p><img src="${u}" alt="Billet Royal Day" style="width:100%;border-radius:16px">`)};
+}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function drawTicket(t){const W=900,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff6ec';x.fillRect(0,0,W,H);rr(x,30,30,W-60,H-60,48);x.save();x.clip();x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W*.8,0,50,W*.6,200,700);g.addColorStop(0,'#2f8a1d');g.addColorStop(1,'#0f3d14');x.fillStyle=g;x.fillRect(0,0,W,520);x.restore();
+  x.fillStyle='#fff';rr(x,W/2-170,80,340,265,30);x.fill();if(logoImg.complete&&logoImg.naturalWidth){const k=Math.min(300/logoImg.naturalWidth,235/logoImg.naturalHeight);x.drawImage(logoImg,W/2-logoImg.naturalWidth*k/2,95,logoImg.naturalWidth*k,logoImg.naturalHeight*k)}
+  x.textAlign='center';x.fillStyle='#fff';x.font='700 54px Fredoka, sans-serif';x.fillText(EVENT.name,W/2,410);x.font='600 30px Nunito, sans-serif';x.fillText(`${EVENT.date} · ${EVENT.heure}`,W/2,458);x.fillText(EVENT.lieu,W/2,496);
+  x.fillStyle='#fff6ec';[[30,520],[W-30,520]].forEach(([a,bb])=>{x.beginPath();x.arc(a,bb,26,0,7);x.fill()});
+  const col={standard:'#f2610f',vip:'#f4b21a',duo:'#2f8a1d'}[t.ticket_type];x.fillStyle=col;rr(x,W/2-120,565,240,64,32);x.fill();x.fillStyle=t.ticket_type==='vip'?'#3b2500':'#fff';x.font='700 34px Fredoka, sans-serif';x.fillText(TYPES[t.ticket_type].label.toUpperCase(),W/2,609);
+  x.fillStyle='#1d1a16';x.font='800 40px Nunito, sans-serif';x.fillText(`${t.p1.prenom} ${t.p1.nom}`,W/2,700);if(t.p2)x.fillText(`${t.p2.prenom} ${t.p2.nom}`,W/2,752);
+  x.font='600 30px Nunito, sans-serif';x.fillStyle='#6b625a';x.fillText(`Billet ${t.ticket_reference} · ${fcfa(t.amount)}`,W/2,t.p2?808:760);
+  const q=qrCanvas(ticketUrl(t.qr_token),440);x.drawImage(q,W/2-220,t.p2?850:810,440,440);
+  x.font='600 26px Nunito, sans-serif';x.fillText('Présentez ce QR Code à l\'entrée',W/2,H-110);return c.toDataURL('image/png')}
+
+/* ---------- CONTRÔLE DES ENTRÉES ---------- */
+let stream=null,raf=0,lastRes=null;
+function stopCam(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function renderCtrl(){const root=$('#ctrl-root');
+  if(!session)return loginForm(root,'agent','Contrôle des entrées');
+  root.innerHTML=`<div class="ctrl">${bar('Contrôle')}
+  <p style="font-weight:800;margin:-6px 0 16px" id="ccount">Chargement…</p>
+  <div id="cres"></div>
+  <div class="scanbox"><h3 style="font-size:22px;margin-bottom:10px">Scanner un billet</h3>
+    <div style="position:relative"><video id="cv" class="hide" playsinline muted autoplay></video><div id="vf" class="vf hide"></div></div><div class="err" id="cam-e"></div>
+    <div class="row" style="margin-top:10px"><button class="btn gr" id="cam">Activer la caméra</button><label class="btn gh" for="cimg" style="margin:0">Photo du QR Code</label></div>
+    <input id="cimg" type="file" accept="image/*" capture="environment" class="hide">
+    <form id="cman" class="row" style="margin-top:14px" novalidate><input id="cin" placeholder="Ou saisir la référence (RJT-…)" autocomplete="off"><button class="btn sm gh" style="flex:0 0 auto">Vérifier</button></form>
+  </div>
+  <div class="scanbox"><h3 style="font-size:20px;margin-bottom:6px">Dernières entrées</h3><ul class="log" id="clog" style="list-style:none;padding:0;margin:0"><li class="mut">Chargement…</li></ul></div></div>`;
+  if(lastRes)showRes(lastRes);
+  $('#cam').onclick=startCam;$('#cimg').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#cres').innerHTML='<div class="box">Lecture du QR Code…</div>';try{check(await decodeFile(f))}catch(x){showRes({kind:'bad',msg:'QR Code non détecté. Reprenez la photo bien en face, le QR Code au centre et net, sans reflet. Sinon, saisissez la référence du billet.'})}e.target.value=''};
+  $('#cman').onsubmit=e=>{e.preventDefault();check($('#cin').value)};
+  loadCtrlStats();
+}
+async function loadCtrlStats(){try{
+  const [{count},{data:vb},{data:log}]=await Promise.all([
+    sb.from('ticket_entries').select('id',{count:'exact',head:true}),
+    sb.from('bookings').select('seats').eq('payment_status','validated'),
+    sb.from('ticket_entries').select('participant_number,checked_in_at,checked_in_by_name,tickets(bookings(participant_information,ticket_type))').order('checked_in_at',{ascending:false}).limit(8)]);
+  const exp=(vb||[]).reduce((a,b)=>a+b.seats,0),n=count||0;
+  $('#ccount')&&($('#ccount').textContent=`${n} entrée${n>1?'s':''} sur ${exp} attendue${exp>1?'s':''}`);
+  $('#clog')&&($('#clog').innerHTML=(log&&log.length)?log.map(e=>{const b=one(one(e.tickets)?.bookings),pi=b?.participant_information,pp=pi&&(e.participant_number===2?pi.p2:pi.p1);return `<li><strong>${esc(pp?pp.prenom+' '+pp.nom:'?')}</strong> · ${b?TYPES[b.ticket_type].label:''} · ${dt(e.checked_in_at)} · <span class="mut">${esc(e.checked_in_by_name||'')}</span></li>`}).join(''):'<li class="mut">Aucune entrée pour le moment.</li>');
+}catch(e){}}
+async function startCam(){const v=$('#cv');$('#cam-e').textContent='';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#cam-e').textContent='Ce navigateur ne donne pas accès à la caméra. Utilisez « Photo du QR Code ».';return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});v.srcObject=stream;v.classList.remove('hide');$('#vf').classList.remove('hide');await v.play();$('#cam').textContent='Caméra active : visez le QR Code';$('#cam').disabled=true;
+    const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let n=0,bz=false;
+    const found=d=>{stopCam();v.classList.add('hide');$('#vf').classList.add('hide');$('#cam').disabled=false;$('#cam').textContent='Scanner le suivant';try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}check(d)};
+    const loop=async()=>{if(!stream)return;if(v.readyState>=2&&!bz){bz=true;n++;
+      if(BD&&n%2===0){try{const r=await BD.detect(v);if(r[0]&&r[0].rawValue){bz=false;return found(r[0].rawValue)}}catch(e){}}
+      const vw=v.videoWidth,vh=v.videoHeight,crop=n%3===0?1:.7,cw=vw*crop,ch=vh*crop,k=Math.min(1,800/Math.max(cw,ch));c.width=cw*k|0;c.height=ch*k|0;x.drawImage(v,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,c.width,c.height);
+      const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});bz=false;if(r&&r.data)return found(r.data)}
+      raf=requestAnimationFrame(loop)};loop();
+  }catch(e){stopCam();v.classList.add('hide');$('#vf').classList.add('hide');$('#cam-e').textContent=e&&e.name==='NotAllowedError'?'Accès à la caméra refusé. Autorisez la caméra pour ce site dans les réglages du navigateur, ou utilisez « Photo du QR Code ».':'Caméra indisponible. Utilisez « Photo du QR Code » : sur téléphone, il ouvre directement l\'appareil photo.'}}
+async function check(raw){const code=extractCode(raw);if(!code)return;
+  $('#cres').innerHTML='<div class="box">Vérification du billet…</div>';
+  let r=null;try{r=await rpc('check_ticket',{p_code:code})}catch(e){return showRes({kind:'bad',msg:errMsg(e)})}
+  if(!r)return showRes({kind:'bad',msg:'Billet invalide ou inexistant.'});
+  if(r.payment_status!=='validated')return showRes({kind:'bad',msg:'Paiement non validé : billet non valable.',r});
+  if(r.entries.length>=r.seats)return showRes({kind:'used',r});
+  showRes({kind:'ok',r})}
+function showRes(o){lastRes=o;const el=$('#cres');if(!el)return;const r=o.r;
+  if(o.kind==='bad'){el.innerHTML=`<div class="res r"><h3>REFUSÉ</h3><p style="font-size:18px;font-weight:800;margin:0">${esc(o.msg)}</p>${r?`<p style="margin:8px 0 0">${esc(namesOf(r.participant_information))} · ${esc(ST[r.payment_status][0])}</p>`:''}</div>`;return}
+  const p=r.participant_information,en=r.entries,seats=r.seats;
+  const dl=`<dl><dt>Billet</dt><dd>${esc(r.ticket_reference)}</dd><dt>Catégorie</dt><dd>${TYPES[r.ticket_type].label}</dd><dt>Participant${p.p2?'s':''}</dt><dd>${esc(namesOf(p))}</dd><dt>Paiement</dt><dd>Validé · ${fcfa(r.amount)}</dd><dt>Entrées</dt><dd>${en.length}/${seats}</dd></dl>`;
+  if(o.kind==='used'){el.innerHTML=`<div class="res r"><h3>DÉJÀ UTILISÉ</h3>${dl}${en.map(e=>`<p style="margin:2px 0">Entrée ${seats>1?'participant '+e.participant_number+' ':''}le ${dt(e.checked_in_at)} par ${esc(e.checked_in_by_name||'—')}</p>`).join('')}</div>`;return}
+  const btns=seats===1?`<button class="btn" data-in="1" style="width:100%">Confirmer l'entrée</button>`:`<div class="duo2">${[1,2].map(n=>{const done=en.find(e=>e.participant_number===n),pp=n===1?p.p1:p.p2;return `<button class="btn" data-in="${n}" ${done?'disabled':''}>${done?'Déjà entré·e':'Faire entrer'}<br>${esc(pp.prenom)}</button>`}).join('')}</div>`;
+  el.innerHTML=`<div class="res g"><h3>BILLET VALIDE</h3>${dl}${btns}<div class="err" id="in-e" style="color:#fff"></div></div>`;
+  el.querySelectorAll('[data-in]').forEach(bt=>bt.onclick=async()=>{const n=+bt.dataset.in;el.querySelectorAll('[data-in]').forEach(x=>x.disabled=true);
+    try{await rpc('check_in',{p_ticket_id:r.ticket_id,p_participant:n});lastRes=null;toast('Entrée enregistrée');
+      el.innerHTML=`<div class="res g"><h3>ENTRÉE ENREGISTRÉE</h3><p style="font-size:18px;margin:0">${esc((n===2?p.p2:p.p1).prenom)} peut entrer. ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</p></div>`;loadCtrlStats()}
+    catch(x){showRes({kind:'bad',msg:errMsg(x),r})}})}
+
+/* ---------- DÉMARRAGE ---------- */
+(async()=>{route();await loadSession();if(current==='admin'||current==='controle')route();refreshSeats()})();
+if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){session=null;if(current==='admin'||current==='controle')route()}});
+
+/* ---------- 3D : BOUTEILLES ROYAL JUICE (fraîcheur) ---------- */
+(function(){const cv=$('#c3d'),st=$('#stage');
+  if(!window.THREE){$('#fb').style.display='grid';return}
+  let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){$('#fb').style.display='grid';cv.style.display='none';return}
+  R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,100);
+  const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
+  /* studio lumineux pour les reflets */
+  const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({side:THREE.BackSide,map:cvs(16,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ffffff');g.addColorStop(.4,'#eaf6ff');g.addColorStop(.55,'#7fbf5a');g.addColorStop(1,'#0f3d14');x.fillStyle=g;x.fillRect(0,0,w,h)})})));
+  [[-7,4,5,3,9],[7,4,4,2,9],[0,10,0,8,3],[0,2,-8,10,3]].forEach(([a,b,c2,w,h])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));m.position.set(a,b,c2);m.lookAt(0,1,0);es.add(m)});
+  S.environment=pm.fromScene(es,.02).texture;
+  S.add(new THREE.HemisphereLight(0xffffff,0x1d5a17,.7));
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,7,6);S.add(key);
+  const rim=new THREE.DirectionalLight(0xd8f3ff,1.4);rim.position.set(5,3,-5);S.add(rim);
+  const warm=new THREE.PointLight(0xffb347,1,25);warm.position.set(0,1,4);S.add(warm);
+  /* halo derrière les bouteilles */
+  const halo=new THREE.Mesh(new THREE.PlaneGeometry(16,12),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,map:cvs(256,256,(x,w,h)=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(220,255,200,.55)');g.addColorStop(.45,'rgba(120,200,90,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)})}));halo.position.set(0,2.6,-4);S.add(halo);
+  const soft=cvs(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+
+  /* géométrie de la bouteille (bouteille droite, goulot court, comme la photo) */
+  const V=a=>a.map(([x,y])=>new THREE.Vector2(x,y));
+  const glassP=V([[0,0],[.84,0],[.95,.04],[1,.16],[1,3.55],[.975,3.72],[.88,3.86],[.7,3.95],[.63,4],[.63,4.32],[.72,4.34],[.72,4.39],[.63,4.41],[.63,4.62]]);
+  const liqP=V([[0,.05],[.82,.05],[.92,.12],[.955,.3],[.955,3.38],[.94,3.45],[.85,3.47],[0,3.47]]);
+  const gGeo=new THREE.LatheGeometry(glassP,96),lGeo=new THREE.LatheGeometry(liqP,80);
+  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.02,metalness:0,transparent:true,opacity:.1,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,depthWrite:false});
+  const capM=new THREE.MeshPhysicalMaterial({color:0xf3f3f1,roughness:.5,clearcoat:.3,envMapIntensity:.5});
+  const capGeo=new THREE.CylinderGeometry(.74,.74,.6,64),ribGeo=new THREE.BoxGeometry(.035,.54,.045),topGeo=new THREE.CylinderGeometry(.7,.74,.05,64);
+  const liqTex=col=>cvs(256,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);const c=new THREE.Color(col);const L=c.clone().lerp(new THREE.Color('#fff8e0'),.12),D=c.clone().multiplyScalar(.78);g.addColorStop(0,'#'+D.getHexString());g.addColorStop(.6,col);g.addColorStop(1,'#'+L.getHexString());x.fillStyle=g;x.fillRect(0,0,w,h);for(let i=0;i<700;i++){x.fillStyle=`rgba(${Math.random()<.6?'255,250,225':'90,50,10'},${Math.random()*.22})`;x.beginPath();x.arc(Math.random()*w,Math.random()*h,Math.random()*1.8+.3,0,7);x.fill()}});
+  const labTex=(name,col)=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+    const draw=()=>{x.clearRect(0,0,1024,512);x.fillStyle='rgba(255,255,255,.93)';x.beginPath();x.moveTo(120,30);x.arcTo(904,30,904,482,40);x.arcTo(904,482,120,482,40);x.arcTo(120,482,120,30,40);x.arcTo(120,30,904,30,40);x.fill();
+      if(logoImg.naturalWidth){const k=Math.min(500/logoImg.naturalWidth,270/logoImg.naturalHeight);x.drawImage(logoImg,512-logoImg.naturalWidth*k/2,50,logoImg.naturalWidth*k,logoImg.naturalHeight*k)}
+      x.textAlign='center';x.fillStyle='#'+new THREE.Color(col).multiplyScalar(.72).getHexString();x.font='700 64px Fredoka, Nunito, sans-serif';x.fillText(name,512,390);x.fillStyle='#5a6b55';x.font='700 34px Nunito, sans-serif';x.fillText('100 % naturel · 500 ml',512,445);t.needsUpdate=true};
+    draw();logoImg.addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);return t};
+  const streak=cvs(64,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);const v=x.createLinearGradient(0,0,0,h);v.addColorStop(0,'rgba(0,0,0,1)');v.addColorStop(.12,'rgba(0,0,0,0)');v.addColorStop(.88,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,1)');x.globalCompositeOperation='destination-out';x.fillStyle=v;x.fillRect(0,0,w,h)});
+  const shadowTex=cvs(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(0,20,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+  const dropGeo=new THREE.SphereGeometry(1,10,8),dropM=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0,transparent:true,opacity:.38,clearcoat:1,envMapIntensity:1.3});
+  const defs=[{c:'#d41f3c',n:'Pastèque',x:-2.7,z:-.3},{c:'#f27a06',n:'Orange',x:0,z:.5},{c:'#e3b410',n:'Ananas gingembre',x:2.7,z:-.3}];
+  const bottles=defs.map((d,i)=>{const g=new THREE.Group();
+    g.add(new THREE.Mesh(lGeo,new THREE.MeshPhysicalMaterial({color:0xffffff,map:liqTex(d.c),roughness:.22,clearcoat:.7,clearcoatRoughness:.1,envMapIntensity:.45})));
+    const gl=new THREE.Mesh(gGeo,glass);gl.renderOrder=3;g.add(gl);
+    const th=Math.PI*.95,lab=new THREE.Mesh(new THREE.CylinderGeometry(1.008,1.008,1.55,80,1,true,-th/2,th),new THREE.MeshPhysicalMaterial({map:labTex(d.n,d.c),transparent:true,roughness:.35,clearcoat:.6,side:THREE.FrontSide}));lab.position.y=1.95;lab.renderOrder=2;g.add(lab);
+    const cap=new THREE.Mesh(capGeo,capM);cap.position.y=4.86;g.add(cap);
+    for(let k=0;k<64;k++){const r=new THREE.Mesh(ribGeo,capM),a=k/64*Math.PI*2;r.position.set(Math.sin(a)*.745,4.92,Math.cos(a)*.745);r.position.y=4.86;r.rotation.y=a;g.add(r)}
+    const top=new THREE.Mesh(topGeo,capM);top.position.y=5.18;g.add(top);
+    /* condensation */
+    const N=260,im=new THREE.InstancedMesh(dropGeo,dropM,N),o=new THREE.Object3D();
+    for(let k=0;k<N;k++){const a=Math.random()*Math.PI*2,y=.25+Math.random()*3.25,big=Math.random()<.12,s=big?.032+Math.random()*.02:.009+Math.random()*.016;
+      o.position.set(Math.sin(a)*1.012,y,Math.cos(a)*1.012);o.lookAt(Math.sin(a)*3,y,Math.cos(a)*3);o.scale.set(s,s*(big?1.7:1.1),s*.45);o.updateMatrix();im.setMatrixAt(k,o.matrix)}
+    g.add(im);
+    const holder=new THREE.Group();holder.add(g);
+    [[-.55,.2,.42],[.45,.06,.28]].forEach(([px,w,op])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,3.3),new THREE.MeshBasicMaterial({map:streak,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set(px,1.85,1.03);m.renderOrder=4;holder.add(m)});
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.02;holder.add(sh);
+    holder.position.set(d.x,0,d.z);if(i===1)holder.scale.setScalar(1.08);S.add(holder);
+    return {g,holder,sh,base:(1-i)*.3,spin:0,hover:0,ph:i*2.1}});
+  /* glaçons arrondis, avec cœur givré */
+  function rounded(s,r){const g=new THREE.BoxGeometry(s,s,s,6,6,6),p=g.attributes.position,v=new THREE.Vector3(),h=s/2-r;
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const c=new THREE.Vector3(THREE.MathUtils.clamp(v.x,-h,h),THREE.MathUtils.clamp(v.y,-h,h),THREE.MathUtils.clamp(v.z,-h,h));const n=v.clone().sub(c);if(n.lengthSq()>0)n.setLength(r);v.copy(c).add(n);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
+  const iceGeo=rounded(1,.26),coreGeo=rounded(.62,.2);
+  const iceM=new THREE.MeshPhysicalMaterial({color:0xdff4ff,roughness:.08,transparent:true,opacity:.55,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.6,depthWrite:false});
+  const coreM=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.3,roughness:1,depthWrite:false});
+  const ices=[[-4.4,4.2,.6,.62],[-1.3,5.6,1.6,.5],[1.4,5.5,1.4,.55],[4.3,3.9,.8,.6],[-3.8,.5,1.9,.48],[3.9,.7,2,.5],[-1.4,.25,2.4,.42],[1.5,.3,2.5,.46],[0,6.3,-.6,.45]].map(([x,y,z,s],i)=>{const m=new THREE.Group();m.add(new THREE.Mesh(iceGeo,iceM));m.add(new THREE.Mesh(coreGeo,coreM));m.scale.setScalar(s);m.renderOrder=5;m.userData={x,y,z,ph:i*1.3,rs:.2+Math.random()*.35};S.add(m);return m});
+  /* feuilles de menthe et rondelles d'agrume */
+  const leafS=new THREE.Shape();leafS.moveTo(0,-.5);leafS.bezierCurveTo(.42,-.25,.38,.3,0,.55);leafS.bezierCurveTo(-.38,.3,-.42,-.25,0,-.5);
+  const leafM=new THREE.MeshStandardMaterial({color:0x3fae2a,roughness:.45,side:THREE.DoubleSide,emissive:0x0c3a06});
+  const leaves=[[-3.3,3.1,1.4],[3.2,2.4,1.6],[-.9,1.0,2.6],[1.1,4.6,1.5]].map(([x,y,z],i)=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(leafS,16),leafM);m.scale.setScalar(.55);m.userData={x,y,z,ph:i*1.9};S.add(m);return m});
+  const sliceTex=cvs(256,256,(x)=>{x.translate(128,128);x.fillStyle='#ffb21c';x.beginPath();x.arc(0,0,124,0,7);x.fill();x.fillStyle='#fff4d6';x.beginPath();x.arc(0,0,108,0,7);x.fill();for(let k=0;k<10;k++){x.save();x.rotate(k/10*Math.PI*2);x.fillStyle='#ff9b12';x.beginPath();x.moveTo(6,0);x.quadraticCurveTo(60,-30,100,-12);x.quadraticCurveTo(104,0,100,12);x.quadraticCurveTo(60,30,6,0);x.fill();x.restore()}x.fillStyle='#fff4d6';x.beginPath();x.arc(0,0,10,0,7);x.fill()});
+  const sliceM=new THREE.MeshPhysicalMaterial({map:sliceTex,roughness:.3,clearcoat:.8,side:THREE.DoubleSide});
+  const slices=[[-4.6,2.3,.2],[4.6,5.0,0]].map(([x,y,z],i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.08,48),[new THREE.MeshStandardMaterial({color:0xffa415}),sliceM,sliceM]);m.userData={x,y,z,ph:i*2.4};S.add(m);return m});
+  /* brume froide et éclats */
+  const mist=[];for(let i=0;i<26;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:soft,color:0xeaffff,transparent:true,opacity:0,depthWrite:false}));m.userData={x:(Math.random()-.5)*8,z:(Math.random()-.2)*3,t0:Math.random()*8,sp:.25+Math.random()*.25};S.add(m);mist.push(m)}
+  const sp=[];for(let i=0;i<34;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:soft,color:i%3?0xffffff:0xfff0b0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.set((Math.random()-.5)*10,Math.random()*6,(Math.random()-.3)*4);m.userData={ph:Math.random()*7,s:.08+Math.random()*.14};S.add(m);sp.push(m)}
+  /* interactions */
+  let ptr={x:0,y:0},tp={x:0,y:0},drag=null,spin=0,spinV=0;const ray=new THREE.Raycaster(),nv=new THREE.Vector2();
+  const hit=e=>{const r=cv.getBoundingClientRect();nv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(nv,C);for(const b of bottles)if(ray.intersectObject(b.g,true).length)return b;return null};
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tp.x=(e.clientX-r.left)/r.width*2-1;tp.y=(e.clientY-r.top)/r.height*2-1;if(drag!==null){spinV=(e.clientX-drag)*.012;spin+=spinV;drag=e.clientX}else{const h=e.pointerType==='mouse'&&hit(e);bottles.forEach(b=>b.hoverT=b===h?1:0);cv.style.cursor=h?'pointer':'grab'}});
+  let downX=0;cv.addEventListener('pointerdown',e=>{drag=e.clientX;downX=e.clientX});
+  addEventListener('pointerup',e=>{if(drag!==null&&Math.abs(e.clientX-downX)<5){const b=hit(e);if(b)b.spin+=Math.PI*2}drag=null});
+  cv.addEventListener('pointerleave',()=>{tp.x=tp.y=0;bottles.forEach(b=>b.hoverT=0)});
+  function size(){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;const tn=Math.tan(THREE.MathUtils.degToRad(14));const dist=Math.max(7.4/(2*tn),9.8/(2*tn*C.aspect))*1.02;C.position.set(0,3.4,dist);C.lookAt(0,2.6,0);C.updateProjectionMatrix()}
+  const ro=new ResizeObserver(size);ro.observe(st);size();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
+  const ease=t=>{t=Math.min(1,Math.max(0,t));const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+  const clock=new THREE.Clock();let last=0;
+  function frame(T){const t=T!==undefined?T:clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+    ptr.x+=(tp.x-ptr.x)*.06;ptr.y+=(tp.y-ptr.y)*.06;if(drag===null){spinV*=.94;spin+=spinV}
+    bottles.forEach((b,i)=>{const k=ease((t-.15-i*.18)/1.3);b.holder.position.y=(1-k)*-7;
+      b.hover+=((b.hoverT||0)-b.hover)*.1;b.spin*=1;const sp2=b.spin>0?Math.min(b.spin,dt*7):0;b.spin-=sp2;b.extra=(b.extra||0)+sp2;
+      b.g.rotation.y=b.base+Math.sin(t*.45+b.ph)*.28+ptr.x*.5+spin+b.extra+(1-k)*3;b.g.rotation.x=ptr.y*.05;b.g.rotation.z=Math.sin(t*.7+b.ph)*.02;
+      const fy=Math.sin(t*1.05+b.ph)*.1+.14+b.hover*.25;b.g.position.y=fy;b.sh.material.opacity=(1-fy*1.4)*k;b.sh.scale.setScalar(1-fy*.5)});
+    ices.forEach((m,i)=>{const u=m.userData,k=ease((t-.9-i*.07)/1.1);m.position.set(u.x+ptr.x*.35*(u.z),u.y+Math.sin(t*.9+u.ph)*.22+(1-k)*7,u.z);m.rotation.set(t*u.rs+u.ph,t*u.rs*.8,u.ph)});
+    leaves.forEach(m=>{const u=m.userData;m.position.set(u.x+Math.sin(t*.5+u.ph)*.2,u.y+Math.sin(t*.8+u.ph)*.3,u.z);m.rotation.set(Math.sin(t*.6+u.ph)*.6,t*.4+u.ph,Math.cos(t*.5+u.ph)*.5)});
+    slices.forEach(m=>{const u=m.userData;m.position.set(u.x,u.y+Math.sin(t*.7+u.ph)*.25,u.z);m.rotation.set(1.2+Math.sin(t*.5+u.ph)*.4,t*.3,Math.sin(t*.4)*.3)});
+    mist.forEach(m=>{const u=m.userData,p=((t*u.sp+u.t0)%8)/8;m.position.set(u.x+Math.sin(t*.3+u.t0)*.4,-.3+p*3.2,u.z);m.scale.setScalar(1.6+p*3);m.material.opacity=Math.sin(p*Math.PI)*.13});
+    sp.forEach(m=>{const u=m.userData,s=Math.max(0,Math.sin(t*1.7+u.ph));m.material.opacity=s*s*.9;m.scale.setScalar(u.s*(.6+s))});
+    R.render(S,C)}
+  if(still){frame(9);new ResizeObserver(()=>{size();frame(9)}).observe(st)}
+  else R.setAnimationLoop(()=>{if(vis&&current==='public')frame()});
+})();
+}
+</script>
+</body>
+</html>
