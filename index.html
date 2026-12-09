@@ -311,7 +311,7 @@ async function rpc(fn,args){if(!sb)throw new Error('Site non configuré : rensei
 const errMsg=e=>(e&&e.message||'Erreur réseau, réessayez.').replace(/^.*?ERROR:\s*/,'');
 
 let session=null;
-async function loadSession(){if(!sb)return;try{const {data}=await sb.auth.getSession();if(data.session){const s=await rpc('my_staff');session=s?{name:s.name,role:s.role,email:s.email}:null;if(!s)await sb.auth.signOut()}}catch(e){session=null}}
+async function loadSession(){if(!sb)return;try{const {data}=await sb.auth.getSession();if(data.session){const s=await rpc('my_staff');session=s?{name:s.name,role:s.role,email:s.email}:null;if(!s)await sb.auth.signOut({scope:'local'})}}catch(e){session=null}}
 
 /* ---------- ROUTAGE ---------- */
 const views=['public','admin','controle','billet'];let current=null;
@@ -467,13 +467,13 @@ function loginForm(root,role,title){
     const {error}=await sb.auth.signInWithPassword({email:$('#l-mail').value.trim().toLowerCase(),password:$('#l-pw').value});
     if(error){busy(btn,false);$('#l-e').textContent=/invalid/i.test(error.message)?'E-mail ou mot de passe incorrect.':errMsg(error);return}
     let s=null;try{s=await rpc('my_staff')}catch(x){}
-    if(!s){await sb.auth.signOut();busy(btn,false);$('#l-e').textContent='Ce compte n\'a pas accès à l\'espace organisation.';return}
+    if(!s){await sb.auth.signOut({scope:'local'});busy(btn,false);$('#l-e').textContent='Ce compte n\'a pas accès à l\'espace organisation.';return}
     session={name:s.name,role:s.role,email:s.email};
     if(role==='admin'&&s.role!=='admin'){busy(btn,false);$('#l-e').textContent='Ce compte agent n\'a pas accès à l\'administration. Utilisez « Contrôle des entrées ».';return}
     route()};
 }
 const bar=t=>`<div class="abar"><h2 style="font-size:34px">${t}</h2><div class="row" style="flex:0 1 auto"><span class="mut" style="align-self:center;font-weight:700">${esc(session.name)} · ${session.role==='admin'?'Administrateur':'Agent'}</span><button class="btn sm gh" id="lo">Déconnexion</button></div></div>`;
-document.addEventListener('click',async e=>{if(e.target.id==='lo'){stopCam();session=null;try{await sb.auth.signOut()}catch(x){}route()}});
+document.addEventListener('click',async e=>{if(e.target.id==='lo'){stopCam();session=null;try{await sb.auth.signOut({scope:'local'})}catch(x){}route()}});
 
 /* ---------- ADMIN ---------- */
 let fil={q:'',s:'all'},AB=[],adminTimer=0,adminLeft=null;
